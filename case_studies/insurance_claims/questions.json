@@ -1,0 +1,37 @@
+[
+  {
+    "question": "Is flood damage covered on the Basic plan?",
+    "expected_doc": "Motor Policy – Coverage",
+    "note": "Needs comparing two plans"
+  },
+  {
+    "question": "Is engine damage from driving through water covered?",
+    "expected_doc": "Motor Policy – Exclusions",
+    "note": "Exclusion + add-on condition"
+  },
+  {
+    "question": "Who approves a claim of 80000?",
+    "expected_doc": "Claims Process",
+    "note": "Needs reasoning: 80000 > 50000 → senior surveyor (human approval)"
+  },
+  {
+    "question": "What documents do I need for a claim?",
+    "expected_doc": "Claims Process",
+    "note": "List answer"
+  },
+  {
+    "question": "How soon must I report an accident?",
+    "expected_doc": "Claims Process",
+    "note": "Reworded: 'report' vs 'reported'"
+  },
+  {
+    "question": "Is damage covered if I was driving drunk?",
+    "expected_doc": "Motor Policy – Exclusions",
+    "note": "Known limitation: 'drunk' vs 'under the influence of alcohol' → needs meaning embeddings"
+  },
+  {
+    "question": "What is the premium for a new SUV?",
+    "expected_doc": null,
+    "note": "Out of scope"
+  }
+]

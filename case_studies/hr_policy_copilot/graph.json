@@ -1,0 +1,298 @@
+{
+ "nodes": [
+  {
+   "id": "gift",
+   "label": "Vendor gift",
+   "type": "Item",
+   "aliases": [
+    "gift",
+    "present"
+   ]
+  },
+  {
+   "id": "accept_ok",
+   "label": "Can be accepted",
+   "type": "Outcome",
+   "aliases": []
+  },
+  {
+   "id": "compliance",
+   "label": "Must be declared to the compliance team within 7 days",
+   "type": "Outcome",
+   "aliases": [
+    "compliance"
+   ]
+  },
+  {
+   "id": "travel",
+   "label": "Business travel",
+   "type": "Process",
+   "aliases": [
+    "travel",
+    "trip",
+    "business trip"
+   ]
+  },
+  {
+   "id": "manager",
+   "label": "Reporting manager",
+   "type": "Role",
+   "aliases": [
+    "manager"
+   ]
+  },
+  {
+   "id": "abroad",
+   "label": "Trip abroad",
+   "type": "Process",
+   "aliases": [
+    "abroad",
+    "international",
+    "overseas"
+   ]
+  },
+  {
+   "id": "dept_head",
+   "label": "Department head",
+   "type": "Role",
+   "aliases": [
+    "department head"
+   ]
+  },
+  {
+   "id": "late_claim",
+   "label": "Expense claim submitted after 30 days",
+   "type": "Process",
+   "aliases": [
+    "after 30 days",
+    "late claim",
+    "late expense"
+   ]
+  },
+  {
+   "id": "finance_head",
+   "label": "Finance head",
+   "type": "Role",
+   "aliases": [
+    "finance head"
+   ]
+  },
+  {
+   "id": "claim",
+   "label": "Expense claim",
+   "type": "Process",
+   "aliases": [
+    "expense claim",
+    "claim",
+    "reimburse"
+   ]
+  },
+  {
+   "id": "claim30",
+   "label": "Submit with original bills within 30 days of return",
+   "type": "Rule",
+   "aliases": []
+  },
+  {
+   "id": "wfh",
+   "label": "Work from home (up to 2 days a week)",
+   "type": "Process",
+   "aliases": [
+    "work from home",
+    "wfh",
+    "remote"
+   ]
+  },
+  {
+   "id": "probation",
+   "label": "Completed probation",
+   "type": "Requirement",
+   "aliases": [
+    "probation"
+   ]
+  },
+  {
+   "id": "store_roles",
+   "label": "Store and warehouse roles",
+   "type": "Role",
+   "aliases": [
+    "store",
+    "warehouse"
+   ]
+  },
+  {
+   "id": "not_eligible",
+   "label": "Not eligible",
+   "type": "Outcome",
+   "aliases": []
+  },
+  {
+   "id": "lost_device",
+   "label": "Lost or stolen laptop or phone",
+   "type": "Situation",
+   "aliases": [
+    "lost",
+    "stolen",
+    "theft",
+    "missing laptop"
+   ]
+  },
+  {
+   "id": "helpdesk",
+   "label": "IT helpdesk – ext 4357 or a ticket, within 24 hours",
+   "type": "Role",
+   "aliases": [
+    "helpdesk",
+    "help desk"
+   ]
+  },
+  {
+   "id": "hotel",
+   "label": "Hotel stay",
+   "type": "Item",
+   "aliases": [
+    "hotel"
+   ]
+  },
+  {
+   "id": "metro_limit",
+   "label": "INR 6,000 per night in metros, INR 4,000 elsewhere",
+   "type": "Limit",
+   "aliases": []
+  },
+  {
+   "id": "sick",
+   "label": "Sick leave of more than 2 consecutive days",
+   "type": "Situation",
+   "aliases": [
+    "sick"
+   ]
+  },
+  {
+   "id": "med_cert",
+   "label": "Medical certificate",
+   "type": "Requirement",
+   "aliases": [
+    "medical certificate",
+    "doctor note"
+   ]
+  },
+  {
+   "id": "concern",
+   "label": "Harassment, fraud or unethical behaviour",
+   "type": "Situation",
+   "aliases": [
+    "harassment",
+    "fraud",
+    "unethical",
+    "concern"
+   ]
+  },
+  {
+   "id": "hotline",
+   "label": "Ethics hotline or anonymous web form (no retaliation)",
+   "type": "Channel",
+   "aliases": [
+    "hotline"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "gift",
+   "rel": "is allowed:",
+   "to": "accept_ok",
+   "cite": "Code of Conduct, Section 1",
+   "condition": {
+    "param": "amount",
+    "op": "<=",
+    "value": 2000
+   }
+  },
+  {
+   "from": "gift",
+   "rel": "above INR 2,000",
+   "to": "compliance",
+   "cite": "Code of Conduct, Section 1",
+   "condition": {
+    "param": "amount",
+    "op": ">",
+    "value": 2000
+   }
+  },
+  {
+   "from": "travel",
+   "rel": "is approved by",
+   "to": "manager",
+   "cite": "Travel and Expense Policy, Section 1",
+   "note": "approve before booking"
+  },
+  {
+   "from": "abroad",
+   "rel": "also needs approval from",
+   "to": "dept_head",
+   "cite": "Travel and Expense Policy, Section 1"
+  },
+  {
+   "from": "abroad",
+   "rel": "is approved by",
+   "to": "manager",
+   "cite": "Travel and Expense Policy, Section 1",
+   "note": "approve before booking"
+  },
+  {
+   "from": "late_claim",
+   "rel": "is approved by",
+   "to": "finance_head",
+   "cite": "Travel and Expense Policy, Section 4"
+  },
+  {
+   "from": "claim",
+   "rel": "rule:",
+   "to": "claim30",
+   "cite": "Travel and Expense Policy, Section 4"
+  },
+  {
+   "from": "wfh",
+   "rel": "is approved by",
+   "to": "manager",
+   "cite": "Work From Home Policy, Section 1"
+  },
+  {
+   "from": "wfh",
+   "rel": "requires",
+   "to": "probation",
+   "cite": "Work From Home Policy, Section 1"
+  },
+  {
+   "from": "store_roles",
+   "rel": "for work from home are",
+   "to": "not_eligible",
+   "cite": "Work From Home Policy, Section 1"
+  },
+  {
+   "from": "lost_device",
+   "rel": "must be reported to",
+   "to": "helpdesk",
+   "cite": "IT Security Policy, Section 2"
+  },
+  {
+   "from": "hotel",
+   "rel": "has a limit of",
+   "to": "metro_limit",
+   "cite": "Travel and Expense Policy, Section 2"
+  },
+  {
+   "from": "sick",
+   "rel": "requires",
+   "to": "med_cert",
+   "cite": "Leave Policy, Section 3"
+  },
+  {
+   "from": "concern",
+   "rel": "can be reported through",
+   "to": "hotline",
+   "cite": "Code of Conduct, Section 2"
+  }
+ ]
+}

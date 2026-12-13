@@ -1,0 +1,7 @@
+# Payments (ShopKart – fictional)
+
+Section 1 – Failed payments. If money is debited but the order is not confirmed, the amount is reversed automatically within 3–5 working days. Customers should not pay again for the same order until the reversal is checked.
+
+Section 2 – Payment methods. ShopKart accepts UPI, credit and debit cards, net banking and cash on delivery for orders up to INR 20,000.
+
+Section 3 – EMI. No-cost EMI is available on cards from partner banks for orders above INR 5,000, for 3 or 6 months.

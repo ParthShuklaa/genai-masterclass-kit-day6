@@ -1,0 +1,7 @@
+# IT Security Policy (Nimbus Retail – fictional)
+
+Section 1 – Passwords. Passwords must have at least 12 characters and are changed every 90 days. Multi-factor authentication is mandatory for email and the HR portal.
+
+Section 2 – Lost devices. A lost or stolen laptop or phone must be reported to the IT helpdesk within 24 hours by calling extension 4357 or raising a ticket.
+
+Section 3 – Data handling. Customer and employee data must never be pasted into public AI tools. Only company-approved AI assistants may be used for work data.

@@ -1,0 +1,5 @@
+# Escalation and Complaints (ShopKart – fictional)
+
+Section 1 – Support hours. Chat support runs 24x7. Phone support is available 8 AM to 10 PM IST.
+
+Section 2 – Escalation. If a complaint is not resolved within 72 hours, it is escalated to a senior executive. Complaints that mention legal action are sent to the legal team and must not be answered by bots.

@@ -1,0 +1,37 @@
+[
+  {
+    "question": "How long does a refund take after a return?",
+    "expected_doc": "Refunds and Returns",
+    "note": "Direct question"
+  },
+  {
+    "question": "Money was debited but my order failed. What happens?",
+    "expected_doc": "Payments",
+    "note": "Customer wording"
+  },
+  {
+    "question": "My order is 4 days late, what can I do?",
+    "expected_doc": "Delivery",
+    "note": "Known limitation: offline mode may pick the wrong sentence"
+  },
+  {
+    "question": "Who approves a refund of 15000 rupees?",
+    "expected_doc": "Refunds and Returns",
+    "note": "Needs reasoning: 15000 > 10000 → team lead (human approval)"
+  },
+  {
+    "question": "Can I return a gift card?",
+    "expected_doc": "Refunds and Returns",
+    "note": "Direct question"
+  },
+  {
+    "question": "How many leave days do employees get?",
+    "expected_doc": null,
+    "note": "Known limitation: wrong domain, but 'days' matches words → shows why a threshold alone isn't enough"
+  },
+  {
+    "question": "Do you sell cars?",
+    "expected_doc": null,
+    "note": "Out of scope"
+  }
+]

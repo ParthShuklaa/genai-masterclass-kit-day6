@@ -1,0 +1,366 @@
+{
+ "nodes": [
+  {
+   "id": "refund",
+   "label": "Refund",
+   "type": "Process",
+   "aliases": [
+    "refund",
+    "money back"
+   ]
+  },
+  {
+   "id": "refund_no_item",
+   "label": "Refund without a returned item",
+   "type": "Process",
+   "aliases": [
+    "without return",
+    "without returning",
+    "no item returned",
+    "without the item"
+   ]
+  },
+  {
+   "id": "team_lead",
+   "label": "Support team lead",
+   "type": "Role",
+   "aliases": [
+    "team lead"
+   ]
+  },
+  {
+   "id": "std_refund",
+   "label": "Standard refund (no extra approval)",
+   "type": "Outcome",
+   "aliases": []
+  },
+  {
+   "id": "orig_method",
+   "label": "Original payment method (5–7 working days after quality check)",
+   "type": "Outcome",
+   "aliases": [
+    "original payment",
+    "upi"
+   ]
+  },
+  {
+   "id": "cod",
+   "label": "Cash on delivery",
+   "type": "Payment method",
+   "aliases": [
+    "cash on delivery",
+    "cod"
+   ]
+  },
+  {
+   "id": "wallet",
+   "label": "ShopKart wallet (within 24 hours) or bank account (within 7 working days)",
+   "type": "Outcome",
+   "aliases": [
+    "wallet"
+   ]
+  },
+  {
+   "id": "return",
+   "label": "Return",
+   "type": "Process",
+   "aliases": [
+    "return",
+    "returns",
+    "send back"
+   ]
+  },
+  {
+   "id": "window10",
+   "label": "10 days from delivery",
+   "type": "Limit",
+   "aliases": []
+  },
+  {
+   "id": "electronics",
+   "label": "Electronics",
+   "type": "Product",
+   "aliases": [
+    "electronics",
+    "headphone",
+    "television"
+   ]
+  },
+  {
+   "id": "window7",
+   "label": "7 days, only if unopened",
+   "type": "Limit",
+   "aliases": []
+  },
+  {
+   "id": "no_return",
+   "label": "Cannot be returned",
+   "type": "Outcome",
+   "aliases": []
+  },
+  {
+   "id": "giftcard",
+   "label": "Gift cards, innerwear, perishables",
+   "type": "Product",
+   "aliases": [
+    "gift card",
+    "innerwear",
+    "perishable"
+   ]
+  },
+  {
+   "id": "late",
+   "label": "Order late by more than 3 days",
+   "type": "Situation",
+   "aliases": [
+    "late",
+    "delayed",
+    "delay"
+   ]
+  },
+  {
+   "id": "cancel",
+   "label": "Cancel for a full refund, or keep it with INR 100 wallet credit",
+   "type": "Outcome",
+   "aliases": []
+  },
+  {
+   "id": "damaged",
+   "label": "Damaged or wrong item",
+   "type": "Situation",
+   "aliases": [
+    "damaged",
+    "wrong item",
+    "broken"
+   ]
+  },
+  {
+   "id": "report48",
+   "label": "Report within 48 hours with photos in the app",
+   "type": "Outcome",
+   "aliases": []
+  },
+  {
+   "id": "complaint",
+   "label": "Complaint unresolved for 72 hours",
+   "type": "Situation",
+   "aliases": [
+    "complaint",
+    "unresolved",
+    "not resolved"
+   ]
+  },
+  {
+   "id": "senior_exec",
+   "label": "Senior executive",
+   "type": "Role",
+   "aliases": [
+    "senior executive"
+   ]
+  },
+  {
+   "id": "legal",
+   "label": "Complaint mentioning legal action",
+   "type": "Situation",
+   "aliases": [
+    "legal",
+    "lawyer",
+    "court",
+    "sue"
+   ]
+  },
+  {
+   "id": "legal_team",
+   "label": "Legal team (bots must not answer)",
+   "type": "Role",
+   "aliases": [
+    "legal team"
+   ]
+  },
+  {
+   "id": "failed_pay",
+   "label": "Money debited but order not confirmed",
+   "type": "Situation",
+   "aliases": [
+    "debited",
+    "failed payment",
+    "payment failed",
+    "order failed"
+   ]
+  },
+  {
+   "id": "reversal",
+   "label": "Automatic reversal in 3–5 working days (don't pay again)",
+   "type": "Outcome",
+   "aliases": []
+  },
+  {
+   "id": "emi",
+   "label": "No-cost EMI (3 or 6 months, partner bank cards)",
+   "type": "Payment method",
+   "aliases": [
+    "emi"
+   ]
+  },
+  {
+   "id": "cod_no",
+   "label": "Not available (COD only up to INR 20,000)",
+   "type": "Outcome",
+   "aliases": []
+  },
+  {
+   "id": "support",
+   "label": "Support hours",
+   "type": "Process",
+   "aliases": [
+    "support hours",
+    "phone support",
+    "chat support",
+    "customer care"
+   ]
+  },
+  {
+   "id": "hours",
+   "label": "Chat 24x7; phone 8 AM to 10 PM IST",
+   "type": "Limit",
+   "aliases": []
+  },
+  {
+   "id": "cod_ok",
+   "label": "Allowed",
+   "type": "Outcome",
+   "aliases": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "refund",
+   "rel": "is approved by",
+   "to": "team_lead",
+   "cite": "Refunds and Returns, Section 3",
+   "condition": {
+    "param": "amount",
+    "op": ">",
+    "value": 10000
+   }
+  },
+  {
+   "from": "refund",
+   "rel": "needs",
+   "to": "std_refund",
+   "cite": "Refunds and Returns, Section 3",
+   "condition": {
+    "param": "amount",
+    "op": "<=",
+    "value": 10000
+   },
+   "note": "Implied: only refunds above INR 10,000 need a team lead"
+  },
+  {
+   "from": "refund_no_item",
+   "rel": "is approved by",
+   "to": "team_lead",
+   "cite": "Refunds and Returns, Section 3"
+  },
+  {
+   "from": "refund",
+   "rel": "goes back to",
+   "to": "orig_method",
+   "cite": "Refunds and Returns, Section 2"
+  },
+  {
+   "from": "cod",
+   "rel": "is refunded to",
+   "to": "wallet",
+   "cite": "Refunds and Returns, Section 2"
+  },
+  {
+   "from": "cod",
+   "rel": "for this order is",
+   "to": "cod_ok",
+   "cite": "Payments, Section 2",
+   "condition": {
+    "param": "amount",
+    "op": "<=",
+    "value": 20000
+   }
+  },
+  {
+   "from": "return",
+   "rel": "is allowed within",
+   "to": "window10",
+   "cite": "Refunds and Returns, Section 1"
+  },
+  {
+   "from": "electronics",
+   "rel": "can be returned within",
+   "to": "window7",
+   "cite": "Refunds and Returns, Section 1"
+  },
+  {
+   "from": "giftcard",
+   "rel": "→",
+   "to": "no_return",
+   "cite": "Refunds and Returns, Section 1"
+  },
+  {
+   "from": "late",
+   "rel": "lets the customer",
+   "to": "cancel",
+   "cite": "Delivery, Section 2"
+  },
+  {
+   "from": "damaged",
+   "rel": "must be",
+   "to": "report48",
+   "cite": "Delivery, Section 3"
+  },
+  {
+   "from": "complaint",
+   "rel": "is escalated to",
+   "to": "senior_exec",
+   "cite": "Escalation and Complaints, Section 2"
+  },
+  {
+   "from": "legal",
+   "rel": "is sent to",
+   "to": "legal_team",
+   "cite": "Escalation and Complaints, Section 2"
+  },
+  {
+   "from": "failed_pay",
+   "rel": "gets",
+   "to": "reversal",
+   "cite": "Payments, Section 1"
+  },
+  {
+   "from": "emi",
+   "rel": "is available for orders",
+   "to": "std_refund",
+   "cite": "Payments, Section 3",
+   "condition": {
+    "param": "amount",
+    "op": ">",
+    "value": 5000
+   },
+   "note": "No-cost EMI applies to orders above INR 5,000"
+  },
+  {
+   "from": "cod",
+   "rel": "for this order is",
+   "to": "cod_no",
+   "cite": "Payments, Section 2",
+   "condition": {
+    "param": "amount",
+    "op": ">",
+    "value": 20000
+   }
+  },
+  {
+   "from": "support",
+   "rel": "are",
+   "to": "hours",
+   "cite": "Escalation and Complaints, Section 1"
+  }
+ ]
+}

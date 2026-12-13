@@ -1,0 +1,7 @@
+# Refunds and Returns (ShopKart – fictional)
+
+Section 1 – Return window. Most products can be returned within 10 days of delivery. Electronics can be returned within 7 days only if unopened. Innerwear, perishables and gift cards cannot be returned.
+
+Section 2 – Refund timeline. After the returned item passes quality check, refunds go back to the original payment method within 5–7 working days. Cash-on-delivery orders are refunded to the ShopKart wallet within 24 hours or to a bank account within 7 working days.
+
+Section 3 – Refund approvals. Refunds above INR 10,000 and any refund without a returned item need approval from a support team lead.

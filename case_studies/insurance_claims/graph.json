@@ -1,0 +1,278 @@
+{
+ "nodes": [
+  {
+   "id": "claim",
+   "label": "Insurance claim",
+   "type": "Process",
+   "aliases": [
+    "claim"
+   ]
+  },
+  {
+   "id": "officer",
+   "label": "Claims officer",
+   "type": "Role",
+   "aliases": [
+    "claims officer"
+   ]
+  },
+  {
+   "id": "surveyor",
+   "label": "Senior surveyor",
+   "type": "Role",
+   "aliases": [
+    "senior surveyor",
+    "surveyor"
+   ]
+  },
+  {
+   "id": "fraud",
+   "label": "Claim with suspected fraud",
+   "type": "Situation",
+   "aliases": [
+    "fraud",
+    "suspicious"
+   ]
+  },
+  {
+   "id": "standard",
+   "label": "Standard plan",
+   "type": "Plan",
+   "aliases": [
+    "standard"
+   ]
+  },
+  {
+   "id": "basic",
+   "label": "Basic plan",
+   "type": "Plan",
+   "aliases": [
+    "basic"
+   ]
+  },
+  {
+   "id": "flood",
+   "label": "Flood",
+   "type": "Peril",
+   "aliases": [
+    "flood"
+   ]
+  },
+  {
+   "id": "earthquake",
+   "label": "Earthquake",
+   "type": "Peril",
+   "aliases": [
+    "earthquake"
+   ]
+  },
+  {
+   "id": "fire",
+   "label": "Fire",
+   "type": "Peril",
+   "aliases": [
+    "fire"
+   ]
+  },
+  {
+   "id": "theft",
+   "label": "Theft",
+   "type": "Peril",
+   "aliases": [
+    "theft",
+    "stolen"
+   ]
+  },
+  {
+   "id": "accident",
+   "label": "Accidental damage",
+   "type": "Peril",
+   "aliases": [
+    "accident",
+    "accidental",
+    "collision"
+   ]
+  },
+  {
+   "id": "alcohol",
+   "label": "Driving under the influence of alcohol",
+   "type": "Situation",
+   "aliases": [
+    "alcohol",
+    "drunk",
+    "drink",
+    "drinking"
+   ]
+  },
+  {
+   "id": "no_licence",
+   "label": "Driving without a valid licence",
+   "type": "Situation",
+   "aliases": [
+    "licence",
+    "license"
+   ]
+  },
+  {
+   "id": "not_covered",
+   "label": "Not covered",
+   "type": "Outcome",
+   "aliases": []
+  },
+  {
+   "id": "engine_water",
+   "label": "Engine damage from driving through water",
+   "type": "Situation",
+   "aliases": [
+    "engine"
+   ]
+  },
+  {
+   "id": "engine_addon",
+   "label": "Engine protection add-on",
+   "type": "Add-on",
+   "aliases": [
+    "engine protection",
+    "add-on",
+    "addon"
+   ]
+  },
+  {
+   "id": "report48",
+   "label": "Report within 48 hours (app or helpline)",
+   "type": "Rule",
+   "aliases": []
+  },
+  {
+   "id": "fir",
+   "label": "Police FIR copy uploaded",
+   "type": "Requirement",
+   "aliases": [
+    "fir",
+    "police"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "claim",
+   "rel": "is approved by",
+   "to": "officer",
+   "cite": "Claims Process, Section 3",
+   "condition": {
+    "param": "amount",
+    "op": "<=",
+    "value": 50000
+   }
+  },
+  {
+   "from": "claim",
+   "rel": "is approved by",
+   "to": "surveyor",
+   "cite": "Claims Process, Section 3",
+   "condition": {
+    "param": "amount",
+    "op": ">",
+    "value": 50000
+   }
+  },
+  {
+   "from": "fraud",
+   "rel": "is approved by",
+   "to": "surveyor",
+   "cite": "Claims Process, Section 3"
+  },
+  {
+   "from": "standard",
+   "rel": "covers",
+   "to": "flood",
+   "cite": "Motor Policy – Coverage, Section 1"
+  },
+  {
+   "from": "standard",
+   "rel": "covers",
+   "to": "earthquake",
+   "cite": "Motor Policy – Coverage, Section 1"
+  },
+  {
+   "from": "standard",
+   "rel": "covers",
+   "to": "fire",
+   "cite": "Motor Policy – Coverage, Section 1"
+  },
+  {
+   "from": "standard",
+   "rel": "covers",
+   "to": "theft",
+   "cite": "Motor Policy – Coverage, Section 1"
+  },
+  {
+   "from": "standard",
+   "rel": "covers",
+   "to": "accident",
+   "cite": "Motor Policy – Coverage, Section 1"
+  },
+  {
+   "from": "basic",
+   "rel": "covers",
+   "to": "accident",
+   "cite": "Motor Policy – Coverage, Section 1"
+  },
+  {
+   "from": "basic",
+   "rel": "covers",
+   "to": "theft",
+   "cite": "Motor Policy – Coverage, Section 1"
+  },
+  {
+   "from": "basic",
+   "rel": "does not cover",
+   "to": "flood",
+   "cite": "Motor Policy – Coverage, Section 1",
+   "note": "Basic covers only accidental damage and theft"
+  },
+  {
+   "from": "basic",
+   "rel": "does not cover",
+   "to": "fire",
+   "cite": "Motor Policy – Coverage, Section 1",
+   "note": "Basic covers only accidental damage and theft"
+  },
+  {
+   "from": "alcohol",
+   "rel": "→",
+   "to": "not_covered",
+   "cite": "Motor Policy – Exclusions, Section 1"
+  },
+  {
+   "from": "no_licence",
+   "rel": "→",
+   "to": "not_covered",
+   "cite": "Motor Policy – Exclusions, Section 1"
+  },
+  {
+   "from": "engine_water",
+   "rel": "is not covered unless you bought",
+   "to": "engine_addon",
+   "cite": "Motor Policy – Exclusions, Section 2"
+  },
+  {
+   "from": "engine_addon",
+   "rel": "is available only on",
+   "to": "standard",
+   "cite": "Motor Policy – Coverage, Section 3"
+  },
+  {
+   "from": "accident",
+   "rel": "must be reported:",
+   "to": "report48",
+   "cite": "Claims Process, Section 1"
+  },
+  {
+   "from": "theft",
+   "rel": "also needs",
+   "to": "fir",
+   "cite": "Claims Process, Section 1"
+  }
+ ]
+}

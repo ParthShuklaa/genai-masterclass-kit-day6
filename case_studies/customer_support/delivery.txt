@@ -1,0 +1,7 @@
+# Delivery (ShopKart – fictional)
+
+Section 1 – Delivery times. Metro cities get delivery in 2–4 days; other cities in 4–7 days. Same-day delivery is available in 6 metro cities for orders placed before 12 noon.
+
+Section 2 – Delayed orders. If an order is late by more than 3 days, customers can cancel it for a full refund or get a INR 100 wallet credit to keep it.
+
+Section 3 – Damaged items. Damaged or wrong items must be reported within 48 hours of delivery with photos through the app.
