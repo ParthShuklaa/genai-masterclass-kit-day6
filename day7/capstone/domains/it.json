@@ -1,0 +1,53 @@
+{
+  "name": "IT service desk",
+  "documents": [
+    {
+      "id": "IT-1",
+      "text": "For VPN incidents verify connectivity first. Escalate outages longer than 30 minutes to the network team."
+    },
+    {
+      "id": "IT-2",
+      "text": "Password resets use the self-service portal."
+    },
+    {
+      "id": "IT-3",
+      "text": "Software installation requires owner approval."
+    }
+  ],
+  "questions": [
+    {
+      "query": "vpn",
+      "expected": "IT-1"
+    },
+    {
+      "query": "remote access",
+      "expected": "IT-1"
+    },
+    {
+      "query": "password",
+      "expected": "IT-2"
+    },
+    {
+      "query": "software",
+      "expected": "IT-3"
+    },
+    {
+      "query": "lunar eclipse",
+      "expected": null
+    }
+  ],
+  "concepts": {
+    "topic": [
+      "vpn",
+      "remote access"
+    ]
+  },
+  "limit": 30,
+  "unit": "minutes",
+  "low": "Continue connectivity checks",
+  "high": "Escalate outage",
+  "graph": {
+    "IT-1": "review",
+    "review": "Network lead"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "name": "Expense review",
+  "documents": [
+    {
+      "id": "FINANCE-1",
+      "text": "The hotel limit is INR 5000 per night. Higher expenses require finance review."
+    },
+    {
+      "id": "FINANCE-2",
+      "text": "Taxi expenses require a trip receipt."
+    },
+    {
+      "id": "FINANCE-3",
+      "text": "Meals require an itemized bill."
+    }
+  ],
+  "questions": [
+    {
+      "query": "hotel",
+      "expected": "FINANCE-1"
+    },
+    {
+      "query": "lodging",
+      "expected": "FINANCE-1"
+    },
+    {
+      "query": "taxi",
+      "expected": "FINANCE-2"
+    },
+    {
+      "query": "meals",
+      "expected": "FINANCE-3"
+    },
+    {
+      "query": "lunar eclipse",
+      "expected": null
+    }
+  ],
+  "concepts": {
+    "topic": [
+      "hotel",
+      "lodging"
+    ]
+  },
+  "limit": 5000,
+  "unit": "INR",
+  "low": "Verify receipt",
+  "high": "Request exception review",
+  "graph": {
+    "FINANCE-1": "review",
+    "review": "Finance controller"
+  }
+}

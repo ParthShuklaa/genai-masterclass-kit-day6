@@ -1,0 +1,53 @@
+{
+  "name": "HR policy",
+  "documents": [
+    {
+      "id": "HR-1",
+      "text": "A vendor gift up to INR 2000 requires disclosure. Higher values require prior approval."
+    },
+    {
+      "id": "HR-2",
+      "text": "Leave beyond five days requires the manager to review the request."
+    },
+    {
+      "id": "HR-3",
+      "text": "Laptop replacement requires an IT ticket."
+    }
+  ],
+  "questions": [
+    {
+      "query": "gift",
+      "expected": "HR-1"
+    },
+    {
+      "query": "present",
+      "expected": "HR-1"
+    },
+    {
+      "query": "leave",
+      "expected": "HR-2"
+    },
+    {
+      "query": "laptop",
+      "expected": "HR-3"
+    },
+    {
+      "query": "lunar eclipse",
+      "expected": null
+    }
+  ],
+  "concepts": {
+    "topic": [
+      "gift",
+      "present"
+    ]
+  },
+  "limit": 2000,
+  "unit": "INR",
+  "low": "Disclose to Compliance",
+  "high": "Seek prior approval",
+  "graph": {
+    "HR-1": "review",
+    "review": "Compliance manager"
+  }
+}

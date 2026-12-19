@@ -1,0 +1,53 @@
+{
+  "name": "Learning advisor",
+  "documents": [
+    {
+      "id": "LEARNING-1",
+      "text": "For RAG, a prerequisite quiz score of 70 or less calls for guided practice. Above 70, suggest the project lab."
+    },
+    {
+      "id": "LEARNING-2",
+      "text": "Python basics precede the coding lab."
+    },
+    {
+      "id": "LEARNING-3",
+      "text": "Embeddings represent text as vectors."
+    }
+  ],
+  "questions": [
+    {
+      "query": "rag",
+      "expected": "LEARNING-1"
+    },
+    {
+      "query": "retrieval augmented generation",
+      "expected": "LEARNING-1"
+    },
+    {
+      "query": "python",
+      "expected": "LEARNING-2"
+    },
+    {
+      "query": "embeddings",
+      "expected": "LEARNING-3"
+    },
+    {
+      "query": "lunar eclipse",
+      "expected": null
+    }
+  ],
+  "concepts": {
+    "topic": [
+      "rag",
+      "retrieval augmented generation"
+    ]
+  },
+  "limit": 70,
+  "unit": "points",
+  "low": "Practice embeddings first",
+  "high": "Suggest project lab",
+  "graph": {
+    "LEARNING-1": "review",
+    "review": "Course mentor"
+  }
+}

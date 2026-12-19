@@ -1,0 +1,11 @@
+domain,code,example,phrase,canonical,title,other,third
+Banking,BNK,Money deducted twice,money deducted twice,duplicate transaction,Duplicate transaction reversal,Card replacement request,Transfer status lookup
+Healthcare,MED,Heart attack symptoms,heart attack,myocardial infarction,Myocardial infarction,Appointment scheduling,Patient records request
+Insurance,INS,Driving drunk,driving drunk,alcohol-related,Alcohol-related exclusions,Accident claim forms,Vehicle inspection schedule
+HR,HR,Paid holidays,paid holidays,annual leave,Annual leave entitlement,Vendor gift disclosure,Laptop replacement
+E-commerce,SHOP,Money back,money back,refund,Refund and reimbursement policy,Delivery tracking,Exchange window
+IT Support,IT,Cannot work from home,cannot work from home,vpn,VPN connectivity troubleshooting,Account recovery,Printer setup
+Education,EDU,Learn AI from scratch,learn ai from scratch,introduction to artificial intelligence,Introduction to artificial intelligence,Python prerequisite checklist,Assessment schedule
+Airlines,AIR,Change my flight,change my flight,booking rescheduling,Booking rescheduling policy,Baggage allowance,Ticket cancellation
+Finance,FIN,Cab bill reimbursement,cab bill reimbursement,transportation expense,Transportation expense policy,Hotel spending limits,Invoice approval
+Manufacturing,MFG,Machine overheating,machine overheating,thermal failure,Equipment thermal failure,Maintenance calendar,Spare parts inventory

@@ -1,3 +1,7 @@
+# [Day 7 • Hybrid search and capstone starter](day7/README.md)
+
+Run `python day7/gui/app.py` from this folder. See the [classroom guide](day7/README.md) for the HR notebook and six individual projects.
+
 # GenAI Masterclass – Day 6: RAG + Graph RAG Explorer
 
 A small teaching app that shows how an AI assistant answers questions from company documents.

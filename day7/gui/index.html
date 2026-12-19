@@ -1,0 +1,18 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Hybrid search lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f8;color:#132d44;font:16px/1.45 system-ui}main,header div{max-width:1120px;margin:auto;padding:0 24px}header{background:#122f47;color:white;padding:22px 0}small,b{font-weight:700;letter-spacing:1px;font-size:13px}small{color:#89e2cd}h1{margin:4px 0;font-size:34px}form,article,details{background:white;border:1px solid #d7e2ec;padding:20px;border-radius:14px;margin-top:16px}section,.line{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.line{grid-template-columns:1fr 2fr auto;align-items:end}label{font-size:14px;font-weight:600;display:block}select,input,button{font:inherit;color:inherit;border:1px solid #bdceda;border-radius:8px;padding:11px;background:white}input,select,meter{width:100%%;display:block;margin-top:5px}button,summary{cursor:pointer}button:hover{background:#d8f3ed}.go{background:#006957;color:white;font-weight:bold;padding:11px 24px}.go:hover{background:#00473d}.examples button{padding:5px 11px;font-size:13px;margin:10px 6px 15px 0}input{accent-color:#067965}h3,p{margin:0 0 8px}article:last-child{background:#dcf6ee;border-color:#80c7b7}strong{float:right}b,strong,output{color:#006957}.hit{border-top:1px solid #bcd0d4;padding-top:10px;margin:10px 0}meter{height:14px}table{width:100%%;border-collapse:collapse}td,th{text-align:left;padding:9px;border-bottom:1px solid #d7e2ec}summary{font-weight:bold}details{overflow:auto}.note{font-size:14px;color:#486276;margin:14px 0}code{font-size:15px}a{color:#006957}footer{margin:18px 0 40px;font-size:14px}@media(max-width:720px){section,.line{grid-template-columns:1fr}article{margin-top:8px}main{padding:0 10px}}@media print{header{color:black}button{display:none}}
+</style>
+<header><div><small>EDUHUBSPOT &nbsp; / &nbsp; DAY 07 &nbsp; • &nbsp; 10 INDUSTRIES</small><h1>Hybrid search lab</h1>Compare a user's words with the language of a document.</div></header>
+<main><form><div class=line><label>Industry<select name=d onchange="location.href='?d='+this.value">%(options)s</select></label>
+<label>Search three document titles<input name=q maxlength=200 value="%(query)s"></label><button class=go>Compare</button></div>
+<div class=examples>%(examples)s</div>
+<section><label>Keyword weight α &nbsp; <output>%(alpha)s</output><input type=range min=0 max=1 step=.05 name=a value="%(alpha)s" oninput="this.previousElementSibling.value=this.value"></label>
+<label>Minimum score<input type=number min=0 max=1 step=.01 required name=c value="%(cutoff)s"></label><label>Top K<input type=number min=1 max=3 name=k required value="%(k)s"></label></section>
+<div class=note>Glossary &nbsp; <b>%(phrase)s</b></div>
+<label>Add synonyms for this topic, separated by commas<input name=extra maxlength=200 value="%(extra)s" placeholder="Try another way to say it, then select Compare"></label></form>
+<section>%(cards)s</section>
+<details open><summary>How the scores were calculated</summary>
+<div class=note>Query tokens &nbsp; <b>%(tokens)s</b> &nbsp; / &nbsp; Rewritten query &nbsp; <b>%(normalized)s</b></div>
+<p>Hybrid = α × keyword + (1 − α) × glossary. Highest raw score &nbsp; <code>%(formula)s</code></p>
+<table><tr><th>All sources before filtering</th><th>Keyword</th><th>Glossary</th><th>Hybrid</th></tr>%(table)s</table>
+</details><footer>Fictional titles for retrieval practice only. A match is a candidate, not advice or a confirmed diagnosis. Both channels use TF-IDF. Scores are similarities, not probabilities. Use synthetic queries only. &nbsp; <a href="/">Reset</a> · <button onclick="print()">Print results</button></footer></main></html>

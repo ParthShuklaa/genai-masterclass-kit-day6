@@ -1,0 +1,53 @@
+{
+  "name": "Claims support",
+  "documents": [
+    {
+      "id": "INSURANCE-1",
+      "text": "For this sample policy the co-payment is 10 percent of the eligible bill. Bills above INR 50000 need specialist review."
+    },
+    {
+      "id": "INSURANCE-2",
+      "text": "Theft reports require a police report."
+    },
+    {
+      "id": "INSURANCE-3",
+      "text": "Hospital admission requires a network check."
+    }
+  ],
+  "questions": [
+    {
+      "query": "co-payment",
+      "expected": "INSURANCE-1"
+    },
+    {
+      "query": "cost share",
+      "expected": "INSURANCE-1"
+    },
+    {
+      "query": "theft",
+      "expected": "INSURANCE-2"
+    },
+    {
+      "query": "hospital",
+      "expected": "INSURANCE-3"
+    },
+    {
+      "query": "lunar eclipse",
+      "expected": null
+    }
+  ],
+  "concepts": {
+    "topic": [
+      "co-payment",
+      "cost share"
+    ]
+  },
+  "limit": 50000,
+  "unit": "INR",
+  "low": "Prepare standard review",
+  "high": "Seek specialist review",
+  "graph": {
+    "INSURANCE-1": "review",
+    "review": "Claims specialist"
+  }
+}

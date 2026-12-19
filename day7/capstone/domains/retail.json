@@ -1,0 +1,53 @@
+{
+  "name": "Customer support",
+  "documents": [
+    {
+      "id": "RETAIL-1",
+      "text": "For unopened items the return window is seven days from delivery. Later requests need exception review."
+    },
+    {
+      "id": "RETAIL-2",
+      "text": "Damaged items need photographs for a separate review."
+    },
+    {
+      "id": "RETAIL-3",
+      "text": "Refunds take five business days after approval."
+    }
+  ],
+  "questions": [
+    {
+      "query": "return",
+      "expected": "RETAIL-1"
+    },
+    {
+      "query": "send back",
+      "expected": "RETAIL-1"
+    },
+    {
+      "query": "damaged",
+      "expected": "RETAIL-2"
+    },
+    {
+      "query": "refunds",
+      "expected": "RETAIL-3"
+    },
+    {
+      "query": "lunar eclipse",
+      "expected": null
+    }
+  ],
+  "concepts": {
+    "topic": [
+      "return",
+      "send back"
+    ]
+  },
+  "limit": 7,
+  "unit": "days",
+  "low": "Check unopened condition",
+  "high": "Request exception review",
+  "graph": {
+    "RETAIL-1": "review",
+    "review": "Returns lead"
+  }
+}
