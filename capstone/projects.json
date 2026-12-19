@@ -1,0 +1,312 @@
+{
+  "it": {
+    "name": "IT service desk",
+    "documents": [
+      {
+        "id": "IT-1",
+        "text": "For VPN incidents verify connectivity first. Escalate outages longer than 30 minutes to the network team."
+      },
+      {
+        "id": "IT-2",
+        "text": "Password resets use the self-service portal."
+      },
+      {
+        "id": "IT-3",
+        "text": "Software installation requires owner approval."
+      }
+    ],
+    "concepts": {
+      "topic": [
+        "vpn",
+        "remote access"
+      ]
+    },
+    "limit": 30,
+    "unit": "minutes",
+    "low": "Continue connectivity checks",
+    "high": "Escalate outage",
+    "graph": {
+      "IT-1": "review",
+      "review": "Network lead"
+    }
+  },
+  "retail": {
+    "name": "Customer support",
+    "documents": [
+      {
+        "id": "RETAIL-1",
+        "text": "For unopened items the return window is 7 days from delivery. Later requests need exception review."
+      },
+      {
+        "id": "RETAIL-2",
+        "text": "Damaged items need photographs for a separate review."
+      },
+      {
+        "id": "RETAIL-3",
+        "text": "Refunds take five business days after approval."
+      }
+    ],
+    "concepts": {
+      "topic": [
+        "return",
+        "send back"
+      ]
+    },
+    "limit": 7,
+    "unit": "days",
+    "low": "Check unopened condition",
+    "high": "Request exception review",
+    "graph": {
+      "RETAIL-1": "review",
+      "review": "Returns lead"
+    }
+  },
+  "insurance": {
+    "name": "Claims support",
+    "documents": [
+      {
+        "id": "INSURANCE-1",
+        "text": "For this sample policy the co-payment is 10 percent of the eligible bill. Bills above INR 50000 need specialist review."
+      },
+      {
+        "id": "INSURANCE-2",
+        "text": "Theft reports require a police report."
+      },
+      {
+        "id": "INSURANCE-3",
+        "text": "Hospital admission requires a network check."
+      }
+    ],
+    "concepts": {
+      "topic": [
+        "co-payment",
+        "cost share"
+      ]
+    },
+    "limit": 50000,
+    "unit": "INR",
+    "low": "Prepare standard review",
+    "high": "Seek specialist review",
+    "graph": {
+      "INSURANCE-1": "review",
+      "review": "Claims specialist"
+    }
+  },
+  "hr": {
+    "name": "HR policy",
+    "documents": [
+      {
+        "id": "HR-1",
+        "text": "A vendor gift up to INR 2000 requires disclosure. Higher values require prior approval."
+      },
+      {
+        "id": "HR-2",
+        "text": "Leave beyond five days requires the manager to review the request."
+      },
+      {
+        "id": "HR-3",
+        "text": "Laptop replacement requires an IT ticket."
+      }
+    ],
+    "concepts": {
+      "topic": [
+        "gift",
+        "present"
+      ]
+    },
+    "limit": 2000,
+    "unit": "INR",
+    "low": "Disclose to Compliance",
+    "high": "Seek prior approval",
+    "graph": {
+      "HR-1": "review",
+      "review": "Compliance manager"
+    }
+  },
+  "learning": {
+    "name": "Learning advisor",
+    "documents": [
+      {
+        "id": "LEARNING-1",
+        "text": "For RAG, a prerequisite quiz score of 70 or less calls for guided practice. Above 70, suggest the project lab."
+      },
+      {
+        "id": "LEARNING-2",
+        "text": "Python basics precede the coding lab."
+      },
+      {
+        "id": "LEARNING-3",
+        "text": "Embeddings represent text as vectors."
+      }
+    ],
+    "concepts": {
+      "topic": [
+        "rag",
+        "retrieval augmented generation"
+      ]
+    },
+    "limit": 70,
+    "unit": "points",
+    "low": "Practice embeddings first",
+    "high": "Suggest project lab",
+    "graph": {
+      "LEARNING-1": "review",
+      "review": "Course mentor"
+    }
+  },
+  "finance": {
+    "name": "Expense review",
+    "documents": [
+      {
+        "id": "FINANCE-1",
+        "text": "The hotel limit is INR 5000 per night. Higher expenses require finance review."
+      },
+      {
+        "id": "FINANCE-2",
+        "text": "Taxi expenses require a trip receipt."
+      },
+      {
+        "id": "FINANCE-3",
+        "text": "Meals require an itemized bill."
+      }
+    ],
+    "concepts": {
+      "topic": [
+        "hotel",
+        "lodging"
+      ]
+    },
+    "limit": 5000,
+    "unit": "INR",
+    "low": "Verify receipt",
+    "high": "Request exception review",
+    "graph": {
+      "FINANCE-1": "review",
+      "review": "Finance controller"
+    }
+  },
+  "banking": {
+    "name": "Banking / duplicate charges",
+    "limit": 5000,
+    "unit": "INR",
+    "low": "Log a standard dispute",
+    "high": "Refer to senior review",
+    "documents": [
+      {
+        "id": "BANKING-1",
+        "text": "For duplicate charge requests up to 5000 INR, log a standard dispute. Above that limit, refer to senior review."
+      },
+      {
+        "id": "BANKING-2",
+        "text": "Card replacement needs identity verification."
+      },
+      {
+        "id": "BANKING-3",
+        "text": "Statement copies use the account portal."
+      }
+    ],
+    "concepts": {
+      "topic": [
+        "duplicate charge",
+        "charged twice"
+      ]
+    },
+    "graph": {
+      "BANKING-1": "review",
+      "review": "Disputes lead"
+    }
+  },
+  "healthcare": {
+    "name": "Healthcare / appointment desk",
+    "limit": 10,
+    "unit": "days",
+    "low": "Offer a routine slot",
+    "high": "Request scheduling review",
+    "documents": [
+      {
+        "id": "HEALTHCARE-1",
+        "text": "For appointment requests up to 10 days, offer a routine slot. Above that limit, request scheduling review."
+      },
+      {
+        "id": "HEALTHCARE-2",
+        "text": "Billing questions go to reception."
+      },
+      {
+        "id": "HEALTHCARE-3",
+        "text": "Reports use the patient portal."
+      }
+    ],
+    "concepts": {
+      "topic": [
+        "appointment",
+        "clinic visit"
+      ]
+    },
+    "graph": {
+      "HEALTHCARE-1": "review",
+      "review": "Scheduling coordinator"
+    }
+  },
+  "airlines": {
+    "name": "Airlines / rebooking",
+    "limit": 24,
+    "unit": "hours since purchase",
+    "low": "Check fare conditions",
+    "high": "Refer to ticketing",
+    "documents": [
+      {
+        "id": "AIRLINES-1",
+        "text": "For rebooking requests up to 24 hours since purchase, check fare conditions. Above that limit, refer to ticketing."
+      },
+      {
+        "id": "AIRLINES-2",
+        "text": "Baggage limits depend on cabin class."
+      },
+      {
+        "id": "AIRLINES-3",
+        "text": "Refunds follow the ticket conditions."
+      }
+    ],
+    "concepts": {
+      "topic": [
+        "rebooking",
+        "change my flight"
+      ]
+    },
+    "graph": {
+      "AIRLINES-1": "review",
+      "review": "Ticketing lead"
+    }
+  },
+  "manufacturing": {
+    "name": "Manufacturing / maintenance",
+    "limit": 15,
+    "unit": "minutes",
+    "low": "Log maintenance request",
+    "high": "Notify supervisor",
+    "documents": [
+      {
+        "id": "MANUFACTURING-1",
+        "text": "For downtime requests up to 15 minutes, log maintenance request. Above that limit, notify supervisor."
+      },
+      {
+        "id": "MANUFACTURING-2",
+        "text": "Inventory counts run every Friday."
+      },
+      {
+        "id": "MANUFACTURING-3",
+        "text": "Training records belong to operations."
+      }
+    ],
+    "concepts": {
+      "topic": [
+        "downtime",
+        "machine offline"
+      ]
+    },
+    "graph": {
+      "MANUFACTURING-1": "review",
+      "review": "Maintenance supervisor"
+    }
+  }
+}

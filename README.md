@@ -1,3 +1,7 @@
+# [Start the guided capstone](capstone/START_HERE.md)
+
+Run `python capstone/app.py` from the repository root. [Ten guided labs](capstone/LABS.md) · [Keep your work](capstone/UPDATE.md) · [Submission](capstone/PR_TEMPLATE.md)
+
 # [Day 7 • Hybrid search and capstone starter](day7/README.md)
 
 Run `python day7/gui/app.py` from this folder. See the [classroom guide](day7/README.md) for the HR notebook and six individual projects.
